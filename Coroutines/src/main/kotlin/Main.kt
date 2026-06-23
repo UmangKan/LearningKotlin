@@ -2,6 +2,7 @@ package org.example
 
 import kotlinx.coroutines.*
 import kotlinx.coroutines.Dispatchers.Default
+import kotlinx.coroutines.Dispatchers.Main
 import kotlin.concurrent.thread
 import kotlin.io.encoding.Base64
 
@@ -54,6 +55,9 @@ private suspend fun getData1(threadName: String): String {
 }
 
 private suspend fun getData2(threadName: String): String {
+    withContext(Main){
+        //add code to update main thread from a sub thread
+    }
     println("Fake work2 starts ${Thread.currentThread().name}")
     delay(2000)
     println("Fake work2 ends ${Thread.currentThread().name}")
